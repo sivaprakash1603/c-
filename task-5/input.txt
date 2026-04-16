@@ -1,0 +1,2 @@
+C# fundamentals are practical.
+This sample file demonstrates file I/O.

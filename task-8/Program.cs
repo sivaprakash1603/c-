@@ -1,45 +1,3 @@
-public interface IEntity
-{
-    int Id { get; set; }
-}
-
-public interface IRepository<T> where T : class, IEntity
-{
-    void Add(T item);
-    T? Get(int id);
-    IEnumerable<T> GetAll();
-    void Update(T item);
-    void Delete(int id);
-}
-
-public sealed class InMemoryRepository<T> : IRepository<T> where T : class, IEntity
-{
-    private readonly List<T> _items = new();
-
-    public void Add(T item) => _items.Add(item);
-    public T? Get(int id) => _items.FirstOrDefault(item => item.Id == id);
-    public IEnumerable<T> GetAll() => _items;
-
-    public void Update(T item)
-    {
-        var existing = Get(item.Id);
-        if (existing is not null)
-        {
-            var index = _items.IndexOf(existing);
-            _items[index] = item;
-        }
-    }
-
-    public void Delete(int id) => _items.RemoveAll(item => item.Id == id);
-}
-
-public sealed class Product : IEntity
-{
-    public int Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-}
-
 var repository = new InMemoryRepository<Product>();
 
 while (true)
@@ -144,3 +102,46 @@ static void DisplayProduct(Product? product)
 
     Console.WriteLine($"{product.Id}: {product.Name} - {product.Price:C}");
 }
+
+public interface IEntity
+{
+    int Id { get; set; }
+}
+
+public interface IRepository<T> where T : class, IEntity
+{
+    void Add(T item);
+    T? Get(int id);
+    IEnumerable<T> GetAll();
+    void Update(T item);
+    void Delete(int id);
+}
+
+public sealed class InMemoryRepository<T> : IRepository<T> where T : class, IEntity
+{
+    private readonly List<T> _items = new();
+
+    public void Add(T item) => _items.Add(item);
+    public T? Get(int id) => _items.FirstOrDefault(item => item.Id == id);
+    public IEnumerable<T> GetAll() => _items;
+
+    public void Update(T item)
+    {
+        var existing = Get(item.Id);
+        if (existing is not null)
+        {
+            var index = _items.IndexOf(existing);
+            _items[index] = item;
+        }
+    }
+
+    public void Delete(int id) => _items.RemoveAll(item => item.Id == id);
+}
+
+public sealed class Product : IEntity
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+}
+

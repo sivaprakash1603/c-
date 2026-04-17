@@ -1,3 +1,22 @@
+static void LogMessage(object? sender, ThresholdReachedEventArgs e)
+{
+    Console.WriteLine($"Log: threshold {e.Threshold} reached at {e.CurrentValue}.");
+}
+
+static void AlertUser(object? sender, ThresholdReachedEventArgs e)
+{
+    Console.WriteLine("Alert: counter reached the trigger value.");
+}
+
+var counter = new Counter(5);
+counter.ThresholdReached += LogMessage;
+counter.ThresholdReached += AlertUser;
+
+for (var i = 0; i < 6; i++)
+{
+    counter.Increment();
+    Console.WriteLine($"Counter incremented to {i + 1}");
+}
 public delegate void ThresholdReachedHandler(object? sender, ThresholdReachedEventArgs e);
 
 public sealed class ThresholdReachedEventArgs : EventArgs
@@ -33,22 +52,4 @@ public sealed class Counter
     }
 }
 
-static void LogMessage(object? sender, ThresholdReachedEventArgs e)
-{
-    Console.WriteLine($"Log: threshold {e.Threshold} reached at {e.CurrentValue}.");
-}
 
-static void AlertUser(object? sender, ThresholdReachedEventArgs e)
-{
-    Console.WriteLine("Alert: counter reached the trigger value.");
-}
-
-var counter = new Counter(5);
-counter.ThresholdReached += LogMessage;
-counter.ThresholdReached += AlertUser;
-
-for (var i = 0; i < 6; i++)
-{
-    counter.Increment();
-    Console.WriteLine($"Counter incremented to {i + 1}");
-}

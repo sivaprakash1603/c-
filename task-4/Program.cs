@@ -1,3 +1,22 @@
+var students = new List<Student>
+{
+    new("s1", 92, 20),
+    new("s2", 78, 21),
+    new("s3", 88, 19),
+    new("s4", 95, 22)
+};
+
+const int threshold = 85;
+var results = students
+    .Where(student => student.Grade >= threshold)
+    .OrderByDescending(student => student.Grade)
+    .ThenBy(student => student.Name);
+
+Console.WriteLine($"Students with grade >= {threshold}:");
+foreach (var student in results)
+{
+    Console.WriteLine($"{student.Name} - Grade: {student.Grade}, Age: {student.Age}");
+}
 public class Student
 {
     public string Name { get; set; }
@@ -12,22 +31,4 @@ public class Student
     }
 }
 
-var students = new List<Student>
-{
-    new("Ava", 92, 20),
-    new("Noah", 78, 21),
-    new("Mia", 88, 19),
-    new("Liam", 95, 22)
-};
 
-const int threshold = 85;
-var results = students
-    .Where(student => student.Grade >= threshold)
-    .OrderByDescending(student => student.Grade)
-    .ThenBy(student => student.Name);
-
-Console.WriteLine($"Students with grade >= {threshold}:");
-foreach (var student in results)
-{
-    Console.WriteLine($"{student.Name} - Grade: {student.Grade}, Age: {student.Age}");
-}
